@@ -97,7 +97,7 @@ The course consists of 12 lessons, organized into three main sections that progr
 - **[Lesson 1: Hello World](./lessons/1-hello-world.md)** - Your first working graph (great starting point for beginners!)
 - **[Lesson 2: Handling Multiple Inputs](./lessons/2-handling-multiple-inputs.md)** - Working with complex state structures
 
-> **💡 Tip for beginners:** You can start with Lesson 1 to learn by doing, then come back to Lesson 0 for deeper understanding of the concepts.
+> ** Tip for beginners:** You can start with Lesson 1 to learn by doing, then come back to Lesson 0 for deeper understanding of the concepts.
 
 ### Part 2: Graph Patterns (Lessons 3-5)
 **Goal:** Learn different graph patterns and control flow  

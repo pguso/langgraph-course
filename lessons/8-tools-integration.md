@@ -237,26 +237,26 @@ const graph = new StateGraph(AgentState)
     .addNode("tools", toolNode)
     .addEdge(START, "model")
     .addConditionalEdges("model", shouldUseTool, {
-        "tools": "tools",  // Model wants tools → go to tools node
-        [END]: END,        // Model is done → exit
+        "tools": "tools",  // Model wants tools, go to tools node
+        [END]: END,        // Model is done, exit
     })
-    .addEdge("tools", "model")  // After tools run → back to model
+    .addEdge("tools", "model")  // After tools run, back to model
     .compile();
 ```
 
 The flow:
 ```
-START → model → [shouldUseTool?]
-                ↓ (has tool_calls)
-              tools → model → [shouldUseTool?]
-                        ↓ (no tool_calls)
+START to model to [shouldUseTool?]
+                (has tool_calls)
+              tools to model to [shouldUseTool?]
+                        (no tool_calls)
                        END
 ```
 
 Key points:
-- `START → model` - Always start with the model
-- `model → [conditional]` - Check if tools are needed
-- `tools → model` - After tools, go back to model (creates a loop if needed)
+- `START to model` - Always start with the model
+- `model to [conditional]` - Check if tools are needed
+- `tools to model` - After tools, go back to model (creates a loop if needed)
 - The loop continues until the model responds without tool calls
 
 ---
@@ -287,13 +287,13 @@ Let's trace through an example:
 2. **Model receives**: The question in `state.messages`
 3. **Model reasons**: "I need weather data. I have a `get_weather` tool."
 4. **Model returns**: `AIMessage` with `tool_calls: [{name: "get_weather", args: {city: "Paris"}}]`
-5. **Router checks**: Sees `tool_calls` exist → routes to "tools"
-6. **ToolNode executes**: Runs `getWeather({city: "Paris"})` → returns "Sunny, 22°C"
+5. **Router checks**: Sees `tool_calls` exist, routes to "tools"
+6. **ToolNode executes**: Runs `getWeather({city: "Paris"})`, returns "Sunny, 22°C"
 7. **ToolNode creates**: `ToolMessage` with the result
 8. **Back to model**: Model receives the tool result in `state.messages`
 9. **Model reasons again**: "I got the weather. Now I can answer."
 10. **Model returns**: `AIMessage` with final answer (no `tool_calls`)
-11. **Router checks**: No `tool_calls` → routes to END
+11. **Router checks**: No `tool_calls`, routes to END
 12. **Done**: Final answer returned
 
 ---
@@ -356,7 +356,7 @@ You don't need to manually execute tools - `ToolNode` does it automatically.
 The model chooses when to use tools based on the question and tool descriptions.
 
 ### 4. Tools can be called multiple times
-The graph can loop: `model → tools → model → tools → ...` until the model has what it needs.
+The graph can loop: `model to tools to model to tools to ...` until the model has what it needs.
 
 ### 5. Tool results become messages
 Tool results are added to the message history as `ToolMessage` objects, so the model can see them.
@@ -463,3 +463,7 @@ const queryDB = tool(
 ---
 
 > **Next step:** Try creating your own tools - maybe a calculator, a search function, or an API wrapper. Experiment with different tool descriptions to see how they affect when the model uses them.
+
+---
+
+**Next lesson:** [Lesson 9: ReAct Agent](./9-react-agent.md)

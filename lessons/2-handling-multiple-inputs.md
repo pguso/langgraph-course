@@ -132,3 +132,7 @@ The graph receives the initial state, runs through `process_values`, and returns
 ---
 
 > **Next step:** Try modifying the node to do different calculations, or add more fields to the state. The pattern is the same - define your schema, write nodes that read and write to it, and invoke with the initial values.
+
+---
+
+**Next lesson:** [Lesson 3: Sequential Graph](./3-sequential-graph.md)

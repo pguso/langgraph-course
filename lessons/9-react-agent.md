@@ -39,7 +39,7 @@ ReAct (Reasoning + Acting) is a pattern where the agent:
 3. **Reasons again** - Incorporates tool results and decides next step
 4. **Repeats** - Continues until it has the answer
 
-This creates a loop: `model → tools → model → tools → ... → final answer`
+This creates a loop: `model to tools to model to tools to ... to final answer`
 
 ---
 
@@ -356,3 +356,7 @@ const queryDB = tool(
 ---
 
 > **Next step:** Try adding more tools (subtraction, multiplication), or create tools that interact with external APIs. You can also experiment with different system messages to change how the agent behaves.
+
+---
+
+**Next lesson:** [Lesson 10: Human Feedback](./10-human-feedback.md)

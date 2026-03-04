@@ -211,3 +211,7 @@ The pattern scales: just add more nodes and connect them with edges.
 ---
 
 > **Next step:** Try adding a third node that does something else with the state. Or experiment with nodes that read multiple fields from previous nodes. The pattern is always the same: define nodes, connect them with edges, and let LangGraph handle the execution order.
+
+---
+
+**Next lesson:** [Lesson 4: Conditional Graph](./4-conditional-graph.md)

@@ -259,4 +259,8 @@ const router = (state) => {
 
 ---
 
-> **Next step:** Try adding more operations (multiplication, division) or more complex routing logic. You can also have conditional edges in the middle of your graph, not just from START. The pattern is always: router function → routing map → nodes.
+> **Next step:** Try adding more operations (multiplication, division) or more complex routing logic. You can also have conditional edges in the middle of your graph, not just from START. The pattern is always: router function to routing map to nodes.
+
+---
+
+**Next lesson:** [Lesson 5: Looping Graph](./5-looping-graph.md)

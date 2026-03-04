@@ -335,3 +335,7 @@ const graph = new StateGraph(AgentState)
 ---
 
 > **Next step:** Try adding more nodes to the graph, or modify the prompt to change the AI's behavior. You can also experiment with different models or add error handling for API failures.
+
+---
+
+**Next lesson:** [Lesson 7: Chat Bot](./7-chat-bot.md)

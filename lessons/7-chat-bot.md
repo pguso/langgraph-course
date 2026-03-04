@@ -360,3 +360,7 @@ if (conversationHistory.length > 50) {
 ---
 
 > **Next step:** Try adding conversation limits, error handling, or system messages. You can also experiment with different ways to manage conversation history, like summarizing old messages or keeping only recent context.
+
+---
+
+**Next lesson:** [Lesson 8: Tools Integration](./8-tools-integration.md)

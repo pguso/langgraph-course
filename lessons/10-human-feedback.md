@@ -192,26 +192,26 @@ This handles three cases:
 
 ---
 
-## Creating the router
+## Creating the routers
 
-We need a router that checks the feedback status:
+We need routers that check the feedback status at different points:
 
 ```ts
-const checkApproval: (state: State) => "approval" | "process_feedback" | typeof END = (state: State) => {
-    if (state.needsApproval) {
-        return "approval";
-    } else if (state.humanFeedback && state.humanFeedback !== "approved") {
-        return "process_feedback";
-    } else {
-        return END;
-    }
+// Router for after approval: always process feedback if it exists
+const checkAfterApproval: (state: State) => "process_feedback" | typeof END = (state: State) => {
+    // After approval node, if there's feedback, process it; otherwise we're done
+    return state.humanFeedback ? "process_feedback" : END;
+};
+
+// Router for after process_feedback: check if we need approval again (if regenerated)
+const checkAfterProcess: (state: State) => "approval" | typeof END = (state: State) => {
+    return state.needsApproval ? "approval" : END;
 };
 ```
 
-This router:
-1. If `needsApproval` is true → route to approval node
-2. If there's feedback that needs processing → route to process_feedback
-3. Otherwise → we're done, exit
+These routers:
+1. After approval: If there's feedback, route to process_feedback; otherwise END
+2. After process_feedback: If needsApproval is true (regenerated), route back to approval; otherwise END
 
 ---
 
@@ -227,15 +227,12 @@ const graph = new StateGraph(AgentState)
     .addNode("approval", requestApproval)
     .addNode("process_feedback", processFeedback)
     .addEdge(START, "generate")
-    .addConditionalEdges("generate", checkApproval, {
-        "approval": "approval",
-        [END]: END,
-    })
-    .addConditionalEdges("approval", checkApproval, {
+    .addEdge("generate", "approval")  // Always go to approval after generate
+    .addConditionalEdges("approval", checkAfterApproval, {
         "process_feedback": "process_feedback",
         [END]: END,
     })
-    .addConditionalEdges("process_feedback", checkApproval, {
+    .addConditionalEdges("process_feedback", checkAfterProcess, {
         "approval": "approval",  // If regenerated, need approval again
         [END]: END,
     })
@@ -255,7 +252,7 @@ START → generate → [checkApproval?]
 ```
 
 Key points:
-- `generate` creates a draft and sets `needsApproval: true`
+- `generate` creates a draft and sets `needsApproval: true`, then always goes to `approval` via a direct edge
 - `approval` requests human input
 - `process_feedback` handles the feedback
 - If rejected, it loops back to `approval` (via `generate`)
@@ -264,7 +261,7 @@ Key points:
 
 ## Complete example
 
-[human-feedback.ts](../examples/human-feedback.ts)
+[human-feedback-agent.ts](../examples/human-feedback-agent.ts)
 
 ---
 
@@ -276,7 +273,7 @@ To run this example, use:
 npm run example -- human-feedback
 ```
 
-This will execute the `human-feedback.ts` script. Make sure you have your `OPENAI_API_KEY` set in your `.env` file first. The script will pause and wait for your input.
+This will execute the `human-feedback-agent.ts` script. Make sure you have your `OPENAI_API_KEY` set in your `.env` file first. The script will pause and wait for your input.
 
 ---
 
@@ -286,17 +283,17 @@ Let's trace through an example:
 
 1. **User asks**: "Write a short introduction about TypeScript"
 2. **Generate node**: Creates a draft response, sets `needsApproval: true`
-3. **Router checks**: Sees `needsApproval: true` → routes to "approval"
+3. **Direct edge**: Always routes to "approval" (since generate always needs approval)
 4. **Approval node**: Displays draft, prompts: "Approve this response? (yes/no/edit):"
 5. **Human responds**: "no"
 6. **State updated**: `humanFeedback: "rejected"`, `needsApproval: false`
-7. **Router checks**: Sees feedback that needs processing → routes to "process_feedback"
-8. **Process feedback**: Sees "rejected" → asks model to regenerate
+7. **Router checks**: Sees feedback that needs processing, routes to "process_feedback"
+8. **Process feedback**: Sees "rejected", asks model to regenerate
 9. **Generate again**: New draft created, `needsApproval: true` again
 10. **Back to approval**: Human sees new draft, can approve/reject/edit
 11. **Human approves**: "yes"
-12. **Process feedback**: Sees "approved" → no changes needed
-13. **Router checks**: No approval needed, no feedback to process → END
+12. **Process feedback**: Sees "approved", no changes needed
+13. **Router checks**: No approval needed, no feedback to process, END
 14. **Done**: Final response returned
 
 ---
@@ -440,5 +437,7 @@ const processFeedback: GraphNode<typeof AgentState> = async (state: State) => {
 7. **Production needs timeouts** - Add timeouts and proper error handling
 
 ---
+
+**Next lesson:** [Lesson 11: Basic RAG](./11-rag-basic.md)
 
 > **Next step:** Try adding more feedback options, or create a multi-stage approval process. You can also experiment with different ways to present drafts to humans (formatted output, summaries, etc.).

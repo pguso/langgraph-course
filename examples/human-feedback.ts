@@ -45,7 +45,7 @@ const requestApproval: GraphNode<typeof AgentState> = async (state: State): Prom
     const rl = readline.createInterface({ input: process.stdin });
     
     return new Promise((resolve) => {
-        process.stdout.write("Approve this response? (yes/no/edit): ");
+        process.stdout.write("Approve this response? (yes/no/edit). To revise the draft, reply with: 'edit: use bullet points': ");
         rl.once("line", (input) => {
             rl.close();
             const feedback = input.trim().toLowerCase();
@@ -111,11 +111,6 @@ const processFeedback: GraphNode<typeof AgentState> = async (state: State): Prom
     }
 };
 
-// Router for after generate: check if we need approval
-const checkAfterGenerate: (state: State) => "approval" | typeof END = (state: State) => {
-    return state.needsApproval ? "approval" : END;
-};
-
 // Router for after approval: always process feedback if it exists
 const checkAfterApproval: (state: State) => "process_feedback" | typeof END = (state: State) => {
     // After approval node, if there's feedback, process it; otherwise we're done
@@ -132,10 +127,7 @@ const graph = new StateGraph(AgentState)
     .addNode("approval", requestApproval)
     .addNode("process_feedback", processFeedback)
     .addEdge(START, "generate")
-    .addConditionalEdges("generate", checkAfterGenerate, {
-        "approval": "approval",
-        [END]: END,
-    })
+    .addEdge("generate", "approval")  // Always go to approval after generate
     .addConditionalEdges("approval", checkAfterApproval, {
         "process_feedback": "process_feedback",
         [END]: END,

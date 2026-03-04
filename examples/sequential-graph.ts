@@ -1,17 +1,16 @@
 import {
-    StateSchema,
+    Annotation,
     GraphNode,
     StateGraph,
     START,
     END,
 } from "@langchain/langgraph";
-import * as z from "zod";
 import { saveGraphVisualization } from "../utils/graph-visualization.js";
 
-const AgentState = new StateSchema({
-    name: z.string(),
-    age: z.string(),
-    final: z.string(),
+const AgentState = Annotation.Root({
+    name: Annotation<string>(),
+    age: Annotation<string>(),
+    final: Annotation<string>(),
 });
 
 // Type-safe state and update types

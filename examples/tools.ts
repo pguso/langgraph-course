@@ -9,7 +9,7 @@ import {
 import { saveGraphVisualization } from "../utils/graph-visualization.js";
 import { ToolNode } from "@langchain/langgraph/prebuilt";
 import { tool } from "@langchain/core/tools";
-import { BaseMessage, HumanMessage, SystemMessage } from "@langchain/core/messages";
+import {AIMessage, HumanMessage, SystemMessage} from "@langchain/core/messages";
 import { ChatOpenAI } from "@langchain/openai";
 import * as z from "zod";
 import 'dotenv/config';
@@ -73,7 +73,7 @@ const callModel: GraphNode<typeof AgentState> = async (state: State): Promise<Up
 
 // Router function: checks if the model wants to use tools
 const shouldUseTool = (state: State): "tools" | typeof END => {
-    const lastMessage: BaseMessage = state.messages.at(-1);
+    const lastMessage = state.messages.at(-1) as AIMessage | undefined;
     // If the last message has tool_calls, route to tools node
     // Otherwise, the model is done and we can exit
     return lastMessage?.tool_calls?.length ? "tools" : END;

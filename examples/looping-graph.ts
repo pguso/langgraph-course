@@ -1,17 +1,16 @@
 import {
-    StateSchema,
+    Annotation,
     GraphNode,
     StateGraph,
     START,
     END, ConditionalEdgeRouter,
 } from "@langchain/langgraph";
-import * as z from "zod";
 import {saveGraphVisualization} from "../utils/graph-visualization.js";
 
-const AgentState = new StateSchema({
-    name: z.string(),
-    numbers: z.array(z.number()),
-    counter: z.number()
+const AgentState = Annotation.Root({
+    name: Annotation<string>(),
+    numbers: Annotation<number[]>(),
+    counter: Annotation<number>()
 });
 
 // Type-safe state and update types

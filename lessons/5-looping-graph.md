@@ -317,4 +317,8 @@ Make sure your loop works with edge cases - what if the initial state already sa
 
 ---
 
-> **Next step:** Try modifying the loop condition to exit after a different number of iterations, or change what data gets accumulated. You can also have multiple nodes in the loop, not just one. The pattern is always: node → conditional edge → route back or exit.
+> **Next step:** Try modifying the loop condition to exit after a different number of iterations, or change what data gets accumulated. You can also have multiple nodes in the loop, not just one. The pattern is always: node to conditional edge to route back or exit.
+
+---
+
+**Next lesson:** [Lesson 6: Simple Bot](./6-simple-bot.md)

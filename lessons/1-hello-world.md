@@ -113,3 +113,7 @@ This will execute the `hello-world.ts` script and display the output.
 ---
 
 > **The key thing to remember:** `StateGraph` doesn't run your code in a straight line - it routes data through a network of nodes you define. That's what makes it powerful for multi-step AI workflows.
+
+---
+
+**Next lesson:** [Lesson 2: Handling Multiple Inputs](./2-handling-multiple-inputs.md)
